@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Mode - Morse Game</title>
+
+</head>
+
+<body style="font-family: Arial, sans-serif;">
+
+    <!-- Top Header -->
+    <div style="Position: relative; text-align: center; color: rgba(172, 205, 234, 0.87);">
+        <h1>Easy Mode</h1>
+    </div>
+    <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
+        <P>Guess The Letter From Morse Code</P>
+    </div>
+
+    <br>
+
+    <div style="Position: relative; text-align: center;">
+        <a href="play.html" style="text-decoration: none;">
+            <button
+                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 6px 16px; cursor: pointer;">
+                Back To Modes
+            </button>
+        </a>
+    </div>
+
+    <br><br>
+
+    <!-- Score Display -->
+    <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
+        <P>Score: <span id="scoreText">0</span></P>
+    </div>
+
+    <br>
+
+    <!-- Morse Prompt -->
+    <div style="Position: relative; text-align: center; color: rgba(172, 205, 234, 0.87);">
+        <h2>Morse Code:</h2>
+    </div>
+    <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
+        <h1 id="morseDisplay">.-</h1>
+    </div>
+
+    <br>
+
+    <!-- Answer Input -->
+    <div style="Position: relative; text-align: center;">
+        <input id="answerBox" type="text" maxlength="1" placeholder="Type letter..."
+            style="width: 140px; padding: 8px; font-size: 18px; text-align: center; color: rgb(62, 141, 210); border: 2px solid rgb(62, 141, 210);">
+        <button onclick="checkAnswer()"
+            style="color: rgb(62, 141, 210); background: none; border: 2px solid rgb(62, 141, 210); padding: 8px 18px; font-size: 16px; cursor: pointer; margin-left: 6px;">
+            Check
+        </button>
+    </div>
+
+    <br>
+
+    <div style="Position: relative; text-align: center;">
+        <button onclick="newRound()"
+            style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 6px 16px; cursor: pointer;">
+            Next Letter
+        </button>
+    </div>
+
+    <br>
+
+    <!-- Feedback -->
+    <div id="feedbackBox" style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
+        <P>-</P>
+    </div>
+
+</body>
+
+<script>
+    var letters = {
+        "A": ".-", "B": "-...", "C": "-.-.", "D": "-..", "E": ".",
+        "F": "..-.", "G": "--.", "H": "....", "I": "..", "J": ".---",
+        "K": "-.-", "L": ".-..", "M": "--", "N": "-.", "O": "---",
+        "P": ".--.", "Q": "--.-", "R": ".-.", "S": "...", "T": "-",
+        "U": "..-", "V": "...-", "W": ".--", "X": "-..-", "Y": "-.--",
+        "Z": "--.."
+    };
+
+    var keys = Object.keys(letters);
+    var currentLetter = "A";
+    var score = 0;
+
+    function newRound() {
+        var idx = Math.floor(Math.random() * keys.length);
+        currentLetter = keys[idx];
+        document.getElementById("morseDisplay").innerText = letters[currentLetter];
+        document.getElementById("answerBox").value = "";
+        document.getElementById("feedbackBox").innerHTML = "<P>-</P>";
+    }
+
+    function checkAnswer() {
+        var guess = document.getElementById("answerBox").value.trim().toUpperCase();
+        var fb = document.getElementById("feedbackBox");
+        if (guess === "") return;
+
+        if (guess === currentLetter) {
+            score = score + 1;
+            document.getElementById("scoreText").innerText = score;
+            fb.innerHTML = "<P>Correct! " + currentLetter + " = " + letters[currentLetter] + "</P>";
+        } else {
+            fb.innerHTML = "<P>Wrong! " + letters[currentLetter] + " is " + currentLetter + "</P>";
+        }
+    }
+
+    window.onload = function () {
+        newRound();
+    };
+</script>
+
+</html> <!--Code is Ended, Byee.-->
