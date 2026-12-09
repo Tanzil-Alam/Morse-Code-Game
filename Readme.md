@@ -28,3 +28,7 @@ For making the sentences convert into morse code with / between words and checki
 
 # Demo
 for watching the demo, go to -  https://tanzil-alam.github.io/Morse-Code-Game/
+
+# Image
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/7b46bb47-bea1-471d-89d9-5c998f638f95" />
