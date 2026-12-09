@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medium Mode - Morse Game</title>
+
+</head>
+
+<body style="font-family: Arial, sans-serif;">
+
+    <!-- Top Header -->
+    <div style="Position: relative; text-align: center; color: rgba(172, 205, 234, 0.87);">
+        <h1>Medium Mode</h1>
+    </div>
+    <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
+        <P>Guess The Short Word From Morse Code</P>
+    </div>
+
+    <br>
+
+    <div style="Position: relative; text-align: center;">
+        <a href="play.html" style="text-decoration: none;">
+            <button
+                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 6px 16px; cursor: pointer;">
+                Back To Modes
+            </button>
+        </a>
+    </div>
+
+    <br><br>
+
+    <!-- Score Display -->
+    <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
+        <P>Score: <span id="scoreText">0</span></P>
+    </div>
+
+    <br>
+
+    <!-- Morse Prompt -->
+    <div style="Position: relative; text-align: center; color: rgba(172, 205, 234, 0.87);">
+        <h2>Morse Word:</h2>
+    </div>
+    <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
+        <h2 id="morseDisplay">... --- ...</h2>
+    </div>
+
+    <br>
+
+    <!-- Answer Input -->
+    <div style="Position: relative; text-align: center;">
+        <input id="answerBox" type="text" placeholder="Type the word..."
+            style="width: 200px; padding: 8px; font-size: 18px; text-align: center; color: rgb(62, 141, 210); border: 2px solid rgb(62, 141, 210);">
+        <button onclick="checkAnswer()"
+            style="color: rgb(62, 141, 210); background: none; border: 2px solid rgb(62, 141, 210); padding: 8px 18px; font-size: 16px; cursor: pointer; margin-left: 6px;">
+            Check
+        </button>
+    </div>
+
+    <br>
+
+    <div style="Position: relative; text-align: center;">
+        <button onclick="newRound()"
+            style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 6px 16px; cursor: pointer;">
+            Next Word
+        </button>
+    </div>
+
+    <br>
+
+    <!-- Feedback -->
+    <div id="feedbackBox" style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
+        <P>-</P>
+    </div>
+
+</body>
+
+<script>
+    var morseMap = {
+        "A": ".-", "B": "-...", "C": "-.-.", "D": "-..", "E": ".",
+        "F": "..-.", "G": "--.", "H": "....", "I": "..", "J": ".---",
+        "K": "-.-", "L": ".-..", "M": "--", "N": "-.", "O": "---",
+        "P": ".--.", "Q": "--.-", "R": ".-.", "S": "...", "T": "-",
+        "U": "..-", "V": "...-", "W": ".--", "X": "-..-", "Y": "-.--",
+        "Z": "--.."
+    };
+
+    var wordList = [
+        "SOS", "CODE", "BOT", "DATA", "WEB", "CHIP", "LINK", "BYTE",
+        "GAME", "TECH", "PING", "WIRE", "NODE", "FAST", "JAVA", "HTML"
+    ];
+
+    var currentWord = "SOS";
+    var currentMorse = "... --- ...";
+    var score = 0;
+
+    function wordToMorse(word) {
+        var parts = [];
+        for (var i = 0; i < word.length; i++) {
+            parts.push(morseMap[word[i]]);
+        }
+        return parts.join(" ");
+    }
+
+    function newRound() {
+        var idx = Math.floor(Math.random() * wordList.length);
+        currentWord = wordList[idx];
+        currentMorse = wordToMorse(currentWord);
+        document.getElementById("morseDisplay").innerText = currentMorse;
+        document.getElementById("answerBox").value = "";
+        document.getElementById("feedbackBox").innerHTML = "<P>-</P>";
+    }
+
+    function checkAnswer() {
+        var guess = document.getElementById("answerBox").value.trim().toUpperCase();
+        var fb = document.getElementById("feedbackBox");
+        if (guess === "") return;
+
+        if (guess === currentWord) {
+            score = score + 1;
+            document.getElementById("scoreText").innerText = score;
+            fb.innerHTML = "<P>Correct! " + currentWord + " = " + currentMorse + "</P>";
+        } else {
+            fb.innerHTML = "<P>Wrong! " + currentMorse + " is " + currentWord + "</P>";
+        }
+    }
+
+    window.onload = function () {
+        newRound();
+    };
+</script>
+
+</html> <!--Code is Ended, Byee.-->
